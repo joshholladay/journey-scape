@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- journey-scape light-motion starter: no video, no images, no key. Rename BRAND, swap tokens, delete what you do not use. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRAND · one-line promise</title>
+<meta name="description" content="One sentence a search result would show.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e0e10%27/></svg>">
+<link rel="stylesheet" href="journey-scape.css">
+<style>
+:root{--sc-canvas:#0e0e10;--sc-surface:#17171a;--sc-ink:#f2efe9;--sc-ink-soft:#9d9a94;--sc-accent:#c9f26b;--sc-accent-ink:#0e0e10;
+--sc-font-display:"Anton","Impact",system-ui,sans-serif;--sc-font-text:"Inter",system-ui,sans-serif;}
+.frame{position:fixed;inset:0;pointer-events:none;z-index:60;font:500 .75rem/1 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.frame>*{position:absolute;pointer-events:auto;color:var(--sc-ink);text-decoration:none}
+.frame__logo{top:20px;left:24px}.frame__meta{top:20px;right:24px;color:var(--sc-ink-soft)}
+.frame__link{bottom:22px;left:24px;text-decoration:underline;text-underline-offset:3px}
+.frame__menu{bottom:16px;right:20px;padding:10px 16px;border-radius:999px;background:var(--sc-ink);color:var(--sc-canvas)}
+.mascot{position:fixed;left:0;top:0;z-index:55;pointer-events:none;will-change:transform}
+.say{min-height:90vh;display:grid;place-items:center;padding:6rem 1.5rem;text-align:center}
+.say p{font:400 clamp(2rem,5vw,4.5rem)/1.1 var(--sc-font-display);max-width:18ch;text-transform:uppercase}
+.mq{overflow:hidden;padding:4rem 0;background:var(--sc-ink);color:var(--sc-canvas)}
+.mq__track{display:flex;gap:3vw;width:max-content;align-items:center;font:italic 400 clamp(4rem,14vw,12rem)/1 Georgia,serif;animation:mq 28s linear infinite}
+.mq__track i{width:.7em;height:.7em;border-radius:50%;background:var(--sc-accent-ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq__track{animation:none}}
+.oc{max-width:420px;padding:28px;border-radius:10px;background:var(--sc-ink);color:var(--sc-canvas);box-shadow:8px 8px 0 var(--sc-accent);margin:auto}
+.oc__price{font:700 3rem/1 var(--sc-font-display);margin:.4rem 0 1rem}
+.offer{padding:8rem 1.5rem}
+.bl{position:relative;overflow:hidden}
+.bl__shape{position:absolute;right:-8vw;top:50%;width:min(70vw,900px);color:var(--sc-ink-soft);opacity:.55;transform:translateY(-50%) translateX(calc((1 - var(--sc-p,1))*18vw)) rotate(calc((1 - var(--sc-p,1))*20deg))}
+.bl__copy{position:relative;display:grid;gap:1.5rem;justify-items:start;padding:0 8vw;height:100%;align-content:center}
+.cta{display:inline-block;padding:1rem 1.6rem;border-radius:999px;background:var(--sc-accent);color:var(--sc-accent-ink);text-decoration:none;font-weight:600}
+.pb{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:1rem;width:min(560px,88vw);padding:12px 14px 12px 20px;border-radius:999px;background:var(--sc-ink);color:var(--sc-canvas);text-decoration:none;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.pb b{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--sc-canvas);color:var(--sc-ink)}
+</style>
+</head>
+<body>
+<span data-sc-progress></span>
+<div class="frame"><a class="frame__logo" href="#top">BRAND</a>
+<span class="frame__meta">MEL <time data-frame-clock></time></span>
+<a class="frame__link" href="#join">Work with us</a><a class="frame__menu" href="#join">Menu</a></div>
+<svg class="mascot" data-mascot width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#c9f26b"/><path d="M18 30q10 10 20 0" stroke="#0e0e10" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<a class="pb" href="#join"><span data-pb>How do I get started?</span><b aria-hidden="true">&uarr;</b></a>
+
+<main id="top">
+  <section data-sc-act="pin" data-sc-span="2.4" data-sc-drift="#0e0e10">
+    <div data-sc-stage style="display:grid;place-items:center;text-align:center">
+      <div>
+        <h1 class="sc-display sc-display--xl" data-sc-cue="0 0.8 0" data-sc-kinetic="lines">Say it once. Mean it.</h1>
+        <p class="sc-body" data-sc-cue="0.1 0.9 0">One plain sentence about what you do and who for.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="say" data-sc-act="flow" data-sc-drift="#17171a"><div data-sc-in><p>The page is the brand. Everything else is support.</p></div></section>
+
+  <section class="mq" aria-label="Contact"><div class="mq__track" aria-hidden="true">
+    <span>contact</span><i></i><span>contact</span><i></i><span>contact</span><i></i><span>contact</span><i></i></div></section>
+
+  <section class="offer" data-sc-act="flow" data-sc-drift="#0e0e10">
+    <aside class="oc" data-sc-in><p>02 &middot; The launch</p><h3>Launch Build</h3><p class="oc__price">Real price</p>
+    <p>Only a real number goes here. If there is none, write the guarantee instead.</p></aside>
+  </section>
+
+  <section id="join" data-sc-act="pin" data-sc-span="1.15" data-sc-drift="#0e0e10"><div data-sc-stage class="bl">
+    <svg class="bl__shape" viewBox="0 0 400 400" aria-hidden="true"><path d="M360 40A180 180 0 1 0 360 360" fill="none" stroke="currentColor" stroke-width="56"/></svg>
+    <div class="bl__copy"><h2 class="sc-display sc-display--lg" data-sc-cue="0.06" data-sc-kinetic="lines">One line to carry.</h2>
+    <a class="cta" href="mailto:hello@example.com" data-sc-cue="0.06">Start a conversation</a></div>
+  </div></section>
+</main>
+
+<script src="journey-scape.js"></script>
+<script>JourneyScape.mount(document.body);
+(function(){var el=document.querySelector('[data-frame-clock]');if(el){var t=function(){el.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};t();setInterval(t,20000)}
+var q=['How do I get started?','What does it cost?','Can you show me an example?'],i=0,pb=document.querySelector('[data-pb]');if(pb)setInterval(function(){i=(i+1)%q.length;pb.textContent=q[i]},3200);
+var m=document.querySelector('[data-mascot]');
+if(m&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+var tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf;addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)});
+function loop(){x+=(tx-x)*.14;y+=(ty-y)*.14;var tilt=Math.max(-18,Math.min(18,(tx-x)*.4));m.style.transform='translate('+(x-28)+'px,'+(y-28)+'px) rotate('+tilt+'deg)';raf=(Math.abs(tx-x)+Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0}
+}else if(m){m.style.display='none'}})();
+</script>
+</body></html>
