@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>journey-scape</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a hero that reads like a film strip, a scroll-driven "how it moves" track, then install + download */
+:root{
+  --bg:#f3f4f8; --panel:#ffffff; --fg:#111320; --muted:#565c70; --line:#d9dce7;
+  --accent:#3a54ff; --on-accent:#ffffff; --warm:#ff8a3d; --ground:#e6e9ff;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Figtree",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --scroll:0;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f17;--panel:#151826;--fg:#eef0f7;--muted:#9ba2b8;--line:#272c3d;--accent:#7f92ff;--on-accent:#0d0f17;--warm:#ffa36a;--ground:#1a1f38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f17;--panel:#151826;--fg:#eef0f7;--muted:#9ba2b8;--line:#272c3d;--accent:#7f92ff;--on-accent:#0d0f17;--warm:#ffa36a;--ground:#1a1f38;color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none;padding:14px 22px;border-radius:10px;border:2px solid var(--fg);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.label{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{padding-block:72px 56px;display:grid;gap:28px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,9vw,6.2rem);line-height:.92;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.hero h1 .line{display:block}
+.hero h1 .line:nth-child(2){color:var(--accent)}
+.hero h1 .line:nth-child(3){font-style:italic;font-weight:500}
+.hero p.lede{font-size:1.2rem;max-width:58ch;margin:0;color:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.strip{display:flex;gap:6px;overflow:hidden;margin-top:8px}
+.strip span{flex:1;height:54px;border-radius:4px;background:var(--ground);border:1px solid var(--line);position:relative;overflow:hidden}
+.strip span::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--fill,0));opacity:.85}
+.strip-cap{display:flex;justify-content:space-between}
+
+/* Scroll track */
+.track{border-top:1px solid var(--line);padding-block:64px;display:grid;gap:36px}
+.track h2,.install h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.move{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start;min-width:0}
+.move .glyph{font-family:var(--mono);font-size:1.6rem;line-height:1;color:var(--accent)}
+.move h3{font-family:var(--display);font-size:1.2rem;margin:0}
+.move p{margin:0;color:var(--muted);font-size:.98rem}
+
+/* Process */
+.steps{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:20px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step .n{font-family:var(--mono);font-size:1.4rem;color:var(--accent)}
+.step h3{font-family:var(--display);font-size:1.15rem;margin:0 0 4px}
+.step p{margin:0;color:var(--muted)}
+
+/* Install */
+.install{border-top:1px solid var(--line);padding-block:64px 80px;display:grid;gap:28px}
+.dl{background:var(--fg);color:var(--bg);border-radius:16px;padding:32px;display:grid;gap:18px}
+.dl p{margin:0;opacity:.8}
+.dl .btn.primary{justify-self:start}
+.dl .label{color:inherit;opacity:.7}
+pre{margin:0;font-family:var(--mono);font-size:.88rem;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+.code-row{display:grid;gap:8px;min-width:0}
+.copy{justify-self:start;font-family:var(--mono);font-size:.82rem;background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:6px 12px;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+ol.howto{margin:0;padding-left:1.3rem;display:grid;gap:10px}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;overflow-wrap:anywhere}
+.small{font-size:.95rem;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:.9rem}
+
+@media (max-width:520px){.step{grid-template-columns:40px 1fr}.dl{padding:22px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="label">A Claude Code skill</span>
+    <h1><span class="line">Scroll is</span><span class="line">the timeline.</span><span class="line">journey-scape</span></h1>
+    <p class="lede">Ask Claude for a landing page and get an experience instead of a document. Video scrubs frame by frame under the wheel, sections pin and advance, headlines assemble line by line, and the page colour shifts as you travel.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://github.com/joshholladay/journey-scape/archive/refs/heads/main.zip" target="_blank" rel="noopener">↓ Download the skill</a>
+      <a class="btn ghost" href="https://github.com/joshholladay/journey-scape" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+    <div>
+      <div class="strip" id="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="strip-cap label"><span>frame 0</span><span>scroll to scrub</span><span>frame 240</span></div>
+    </div>
+  </section>
+
+  <section class="track">
+    <span class="label">What it builds</span>
+    <h2>Six moves, picked to fit the brand</h2>
+    <div class="moves">
+      <article class="move"><span class="glyph">▶︎</span><h3>Video scrub</h3><p>Your footage plays forward and back with the scroll wheel, one frame at a time.</p></article>
+      <article class="move"><span class="glyph">▣</span><h3>Pinned scenes</h3><p>A section holds still while its story advances, then lets go.</p></article>
+      <article class="move"><span class="glyph">⇆</span><h3>Side rails</h3><p>Rows of work pan sideways as you scroll down.</p></article>
+      <article class="move"><span class="glyph">≡</span><h3>Assembling headlines</h3><p>Lines arrive one at a time, in reading order.</p></article>
+      <article class="move"><span class="glyph">◐</span><h3>Shifting ground</h3><p>The page colour changes as you move from scene to scene.</p></article>
+      <article class="move"><span class="glyph">✦</span><h3>Pointer life</h3><p>Things that aren't scrolling still react to the cursor.</p></article>
+    </div>
+  </section>
+
+  <section class="track">
+    <span class="label">How it works</span>
+    <h2>Brand first, then the build</h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div><h3>A short interview</h3><p>The vibe, the journey a visitor takes, and which photos and footage you already own.</p></div></div>
+      <div class="step"><span class="n">02</span><div><h3>A page grammar and one signature move</h3><p>Picked so no two builds share the same skeleton.</p></div></div>
+      <div class="step"><span class="n">03</span><div><h3>Real HTML on a small engine</h3><p>Semantic markup, your own assets, or photoreal ones generated with kie.ai if you add a key.</p></div></div>
+      <div class="step"><span class="n">04</span><div><h3>It checks its own work</h3><p>Screenshots the scroll at desktop and phone sizes before calling it done.</p></div></div>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <span class="label">Install</span>
+    <h2>Two minutes to set up</h2>
+    <div class="dl">
+      <span class="label">Option 1 · Download</span>
+      <p>Get the zip, unzip it, and move the <strong>journey-scape</strong> folder into <strong>~/.claude/skills/</strong>.</p>
+      <a class="btn primary" href="https://github.com/joshholladay/journey-scape/archive/refs/heads/main.zip" target="_blank" rel="noopener">↓ Download journey-scape.zip</a>
+      <p class="small" style="color:inherit;opacity:.7">The unzipped folder is named <strong>journey-scape-main</strong>. Rename it to <strong>journey-scape</strong>.</p>
+    </div>
+    <div class="code-row">
+      <span class="label">Option 2 · Terminal</span>
+      <pre id="cmd">git clone https://github.com/joshholladay/journey-scape ~/.claude/skills/journey-scape</pre>
+      <button class="copy" id="copyBtn" type="button">Copy command</button>
+    </div>
+    <ol class="howto">
+      <li>Start a new Claude Code session.</li>
+      <li>Ask for something like “build a scroll site for my bakery.”</li>
+      <li>Answer a few questions, then watch it build.</li>
+    </ol>
+    <p class="small">Optional: Node.js runs the preview and screenshot scripts, and ffmpeg prepares video for scrubbing. For AI images and video, add your own kie.ai key as <code>KIE_AI_API_KEY</code> in a <code>.env</code> file. Without one, it builds from your own photos and footage.</p>
+  </section>
+</div>
+<footer><div class="wrap">journey-scape · a skill for Claude Code · <a href="https://github.com/joshholladay/journey-scape" target="_blank" rel="noopener">github.com/joshholladay/journey-scape</a></div></footer>
+
+<script>
+(function(){
+  var cells=[].slice.call(document.querySelectorAll('#strip span'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paint(){
+    var max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    var p=reduce?1:Math.min(1,scrollY/max);
+    var filled=p*cells.length;
+    cells.forEach(function(c,i){c.style.setProperty('--fill',Math.max(0,Math.min(1,filled-i)).toFixed(3));});
+  }
+  addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+  var btn=document.getElementById('copyBtn'),cmd=document.getElementById('cmd');
+  btn.addEventListener('click',function(){
+    var t=cmd.textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(cmd);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected. Press Ctrl/Cmd+C';}
+    try{navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy command';},1600);},sel);}catch(e){sel();}
+  });
+})();
+</script>
+</body>
+</html>
